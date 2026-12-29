@@ -71,40 +71,20 @@ public class ProductService {
 
         // 1. Smart Room Shopping
         // Suggest products based on the room color
-        public ArrayList<Product> smartRoomShopping(String roomColor) {
+         public ArrayList<Product> smartRoomShopping(String roomColor) {
 
             ArrayList<Product> suggestions = new ArrayList<>();
 
-            String[] keywords;
-
-            if (roomColor.equalsIgnoreCase("white")) {
-                keywords = new String[]{"gray", "wooden", "black"};
-
-            } else if (roomColor.equalsIgnoreCase("blue")) {
-                keywords = new String[]{"white", "gray", "silver"};
-
-            } else if (roomColor.equalsIgnoreCase("beige")) {
-                keywords = new String[]{"brown", "cream", "golden"};
-
-            } else {
-                keywords = new String[]{"neutral", "white"};
-            }
-
-            // Search for matching products
+            // Search for products matching the room color
             for (Product p : products) {
 
-                for (String keyword : keywords) {
-
-                    if (p.getName().toLowerCase().contains(keyword)) {
-                        suggestions.add(p);
-                        break;
-                    }
+                if (p.getColor().equalsIgnoreCase(roomColor)) {
+                    suggestions.add(p);
                 }
             }
 
             return suggestions;
         }
-
         // 2. Voice Problem Solver
         // Suggest products based on a written problem
         public ArrayList<Product> voiceProblemSolver(String problem) {
