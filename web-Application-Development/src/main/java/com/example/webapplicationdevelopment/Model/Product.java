@@ -37,5 +37,6 @@ public class Product {
     @NotNull(message = "Height cannot be null")
     @Positive(message = "Height must be positive")
     private Double height;
-
+   @NotEmpty(message = "Color cannot be empty")
+    private String color;
 }
