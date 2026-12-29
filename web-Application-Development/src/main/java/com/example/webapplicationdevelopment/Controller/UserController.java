@@ -87,15 +87,15 @@ public class UserController {
 
         // Smart Product Recycling
         @PostMapping("/recycle/{userId}/{productId}/{condition}")
-        public ResponseEntity<?> recycleProduct(@PathVariable String userId, @PathVariable String productId, @PathVariable String condition) {
+    public ResponseEntity<?> recycleProduct(@PathVariable String userId, @PathVariable String productId, @PathVariable String condition) {
 
-            String result = service.recycleProduct(userId, productId, condition);
+        String result = service.recycleProduct(userId, productId, condition);
 
-            if (result.equals("User not found") || result.equals("Product not found") || result.equals("Product condition not accepted")) {
+        if (result.equals("User not found") || result.equals("Product not found") || result.equals("Product condition not accepted")) {
 
-                return ResponseEntity.status(400).body(result);
-            }
-
-            return ResponseEntity.status(200).body(result);
+            return ResponseEntity.status(400).body(new ApiResponse(result));
         }
+
+        return ResponseEntity.status(200).body(new ApiResponse(result));
     }
+}
